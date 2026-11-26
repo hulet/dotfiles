@@ -43,6 +43,7 @@ brew "unar"
 tap "tobi/try", "https://github.com/tobi/try"
 brew "tobi/try/try"
 
+cask "claude-code"
 
 if OS.mac?
 

@@ -15,6 +15,7 @@
     - dotbot-plugins/dotbot-brew/
 
 - create:
+    ~/.claude:
     ~/.config:
     ~/.config/bat/themes:
     ~/.config/btop:
