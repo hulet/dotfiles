@@ -85,9 +85,45 @@ def gsettings(verb, *args):
                    check=False)
 
 
-prev_options = subprocess.check_output(
-    ['gsettings', 'get', 'org.gnome.desktop.input-sources', 'xkb-options']
-).decode().strip()
+# niri ignores gsettings; it reads xkb from its own config. config.kdl ends with
+# an include of the file below, and includes are positional, so an xkb block
+# here overrides the ctrl:nocaps set above it. niri watches included files and
+# live-reloads, so writing this file swaps the keymap with no session restart.
+NIRI_OVERRIDE = os.path.expanduser('~/.config/niri/capslock-override.kdl')
+NIRI_NOOP = ('// Rewritten by game-with-capslock; normally a no-op.\n'
+             '// While a game runs it contains an empty xkb options block, which overrides\n'
+             '// the ctrl:nocaps setting in config.kdl and restores a real CapsLock key.\n')
+NIRI_REAL_CAPSLOCK = ('// Set by game-with-capslock: real CapsLock for the running game.\n'
+                      'input {\n'
+                      '    keyboard {\n'
+                      '        xkb {\n'
+                      '            options ""\n'
+                      '        }\n'
+                      '    }\n'
+                      '}\n')
+
+
+def running_under_niri():
+    return bool(os.environ.get('NIRI_SOCKET')) or os.path.exists(NIRI_OVERRIDE)
+
+
+def niri_set_capslock(real):
+    """Swap the niri include between a real CapsLock and the ctrl:nocaps default."""
+    try:
+        with open(NIRI_OVERRIDE, 'w') as f:
+            f.write(NIRI_REAL_CAPSLOCK if real else NIRI_NOOP)
+    except OSError as e:
+        print(f'game-with-capslock: could not write {NIRI_OVERRIDE}: {e}', file=sys.stderr)
+
+
+USE_NIRI = running_under_niri()
+
+if USE_NIRI:
+    prev_options = None
+else:
+    prev_options = subprocess.check_output(
+        ['gsettings', 'get', 'org.gnome.desktop.input-sources', 'xkb-options']
+    ).decode().strip()
 
 uinput_fd = None
 try:
@@ -95,7 +131,10 @@ try:
     uinput_fd = open_uinput_keyboard()
     time.sleep(0.5)
 
-    gsettings('set', '[]')
+    if USE_NIRI:
+        niri_set_capslock(True)
+    else:
+        gsettings('set', '[]')
 
     proc = subprocess.Popen(sys.argv[1:])
 
@@ -107,7 +146,10 @@ try:
 finally:
     if uinput_fd is not None:
         send_capslock_off(uinput_fd)
-    gsettings('set', prev_options)
+    if USE_NIRI:
+        niri_set_capslock(False)
+    else:
+        gsettings('set', prev_options)
     if uinput_fd is not None:
         try:
             fcntl.ioctl(uinput_fd, UI_DEV_DESTROY)

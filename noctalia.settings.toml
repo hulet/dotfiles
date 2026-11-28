@@ -2,6 +2,20 @@ config_version = 16
 
 [bar.default]
 concave_edge_corners = false
+end = [
+    "media",
+    "tray",
+    "notifications",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "brightness",
+    "battery",
+    "control-center",
+    "avivbintangaringga/nextboot-selector:nextboot-selector",
+    "session"
+]
 margin_ends = 0
 padding = 14
 radius = 0
@@ -52,6 +66,9 @@ widget_order = [ "lockscreen-login-box@DP-1" ]
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
+
+[plugins]
+enabled = [ "avivbintangaringga/nextboot-selector" ]
 
 [shell]
 telemetry_enabled = true
