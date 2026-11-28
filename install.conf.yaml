@@ -21,9 +21,11 @@
     ~/.config/btop:
     ~/.config/eza:
     ~/.config/ghostty:
+    ~/.config/niri:
     ~/.config/ripgrep:
     ~/.config/zellij:
     ~/.local/bin:
+    ~/.local/state/noctalia:
 
 - clean:
     ~/:
@@ -46,6 +48,9 @@
     ~/.config/ghostty/macos.config:
       if: '[ "$(uname)" = "Darwin" ]'
       path: ghostty.macos.config
+    ~/.config/niri/config.kdl:
+      if: '[ "$(uname)" = "Linux" ]'
+      path: niri.config.kdl
     ~/.config/nvim: nvim
     ~/.config/ripgrep/ripgrep.conf: ripgrep.conf
     ~/.config/starship.toml: starship.toml
@@ -57,6 +62,11 @@
     ~/.local/bin/game-with-capslock:
       if: '[ "$(hostname)" = "bazzite" ]'
       path: game-with-capslock
+    # noctalia writes through this symlink, so settings changed via its GUI or
+    # `noctalia msg config-set` land in the repo directly
+    ~/.local/state/noctalia/settings.toml:
+      if: '[ "$(uname)" = "Linux" ]'
+      path: noctalia.settings.toml
     ~/.npmrc: npmrc
     ~/.screenrc: screenrc
     ~/.vim: vim
