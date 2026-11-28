@@ -1,12 +1,19 @@
 config_version = 16
 
 [bar.default]
+concave_edge_corners = false
+margin_ends = 0
 padding = 14
+radius = 0
 start = [ "launcher", "wallpaper", "workspaces" ]
+widget_spacing = 16
 
     [bar.default.dead_zone.actions]
     scroll_down = "exec niri msg action focus-column-right"
     scroll_up = "exec niri msg action focus-column-left"
+
+[location]
+address = "Seattle, USA"
 
 [lockscreen_widgets]
 enabled = false
@@ -46,11 +53,13 @@ widget_order = [ "lockscreen-login-box@DP-1" ]
         show_unlock_hint = true
         show_weather = true
 
+[shell]
+telemetry_enabled = true
+
 [theme]
 builtin = "Tokyo-Night"
 community_palette = "Oxocarbon"
 mode = "dark"
-source = "builtin"
 wallpaper_scheme = "m3-content"
 
 [wallpaper.default]
