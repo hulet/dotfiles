@@ -1,6 +1,7 @@
 config_version = 16
 
 [bar.default]
+capsule = true
 concave_edge_corners = false
 end = [
     "tray",
@@ -18,12 +19,17 @@ end = [
 margin_ends = 0
 padding = 14
 radius = 0
-start = [ "launcher", "wallpaper", "workspaces", "term", "brave", "files", "steam", "heroic", "media" ]
+start = [ "launcher", "wallpaper", "workspaces", "group:launchers", "media" ]
 widget_spacing = 16
 
     [bar.default.dead_zone.actions]
     scroll_down = "exec niri msg action focus-column-right"
     scroll_up = "exec niri msg action focus-column-left"
+
+    [[bar.default.capsule_group]]
+    id = "launchers"
+    members = [ "term", "brave", "files", "steam", "heroic" ]
+    widget_spacing = 16
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -99,6 +105,48 @@ telemetry_enabled = true
     global = false
     prefix = "calc"
 
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot_uefi"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "6"
+    variant = "destructive"
+
 [theme]
 builtin = "Tokyo-Night"
 community_palette = "Oxocarbon"
@@ -112,13 +160,19 @@ path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
 [wallpaper.last]
 path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
 
+[widget.battery]
+enabled = false
+
 [widget.brave]
-glyph = "brand-chrome"
+glyph = "world-www"
 tooltip = "Brave"
 type = "custom_button"
 
     [widget.brave.actions]
     left = "exec brave-origin"
+
+[widget.brightness]
+enabled = false
 
 [widget.clock]
 format = "{:%a %d %b  %H:%M}"
