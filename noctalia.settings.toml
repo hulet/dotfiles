@@ -70,6 +70,7 @@ widget_order = [ "lockscreen-login-box@DP-1" ]
 enabled = [ "avivbintangaringga/nextboot-selector" ]
 
 [shell]
+polkit_agent = true
 telemetry_enabled = true
 
 [theme]
