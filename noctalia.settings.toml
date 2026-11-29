@@ -3,7 +3,6 @@ config_version = 16
 [bar.default]
 concave_edge_corners = false
 end = [
-    "media",
     "tray",
     "notifications",
     "clipboard",
@@ -19,7 +18,7 @@ end = [
 margin_ends = 0
 padding = 14
 radius = 0
-start = [ "launcher", "wallpaper", "workspaces" ]
+start = [ "launcher", "wallpaper", "workspaces", "term", "brave", "files", "steam", "heroic", "media" ]
 widget_spacing = 16
 
     [bar.default.dead_zone.actions]
@@ -84,3 +83,52 @@ path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
 
 [wallpaper.last]
 path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
+
+[widget.brave]
+glyph = "brand-chrome"
+tooltip = "Brave"
+type = "custom_button"
+
+    [widget.brave.actions]
+    left = "exec brave-origin"
+
+[widget.clock]
+format = "{:%a %d %b  %H:%M}"
+
+[widget.files]
+glyph = "archive"
+tooltip = "Files"
+type = "custom_button"
+
+    [widget.files.actions]
+    left = "exec nautilus"
+
+[widget.heroic]
+glyph = "device-gamepad-2"
+tooltip = "Heroic Games Launcher"
+type = "custom_button"
+
+    [widget.heroic.actions]
+    left = "exec flatpak run com.heroicgameslauncher.hgl"
+
+[widget.media]
+max_length = 800
+
+[widget.steam]
+glyph = "brand-steam"
+tooltip = "Steam"
+type = "custom_button"
+
+    [widget.steam.actions]
+    left = "exec steam"
+
+[widget.term]
+glyph = "terminal-2"
+tooltip = "Ghostty"
+type = "custom_button"
+
+    [widget.term.actions]
+    left = "exec ghostty"
+
+[widget.wallpaper]
+enabled = false
