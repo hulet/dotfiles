@@ -25,6 +25,25 @@ widget_spacing = 16
     scroll_down = "exec niri msg action focus-column-right"
     scroll_up = "exec niri msg action focus-column-left"
 
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+pre_action_fade_seconds = 5
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 660.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 7200.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 600.0
+
 [location]
 address = "Seattle, USA"
 
@@ -73,10 +92,18 @@ enabled = [ "avivbintangaringga/nextboot-selector" ]
 polkit_agent = true
 telemetry_enabled = true
 
+    [shell.animation]
+    enabled = false
+
+    [shell.launcher.providers.calculator]
+    global = false
+    prefix = "calc"
+
 [theme]
 builtin = "Tokyo-Night"
 community_palette = "Oxocarbon"
 mode = "dark"
+source = "builtin"
 wallpaper_scheme = "m3-content"
 
 [wallpaper.default]
