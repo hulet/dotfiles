@@ -240,6 +240,7 @@
         "pypi.org",
         "raw.githubusercontent.com",
         "registry.npmjs.org",
+        "semgrep.dev",
         "storage.googleapis.com",
         "www.googleapis.com"
       ],
@@ -249,8 +250,10 @@
       "allowWrite": [
         "~/.ansible/tmp",
         "~/.azure",
+        "~/.cache/semgrep_version",
         "~/.config/gcloud",
-        "~/.gam"
+        "~/.gam",
+        "~/.semgrep"
       ]
     },
     "enableWeakerNetworkIsolation": true
