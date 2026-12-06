@@ -53,6 +53,7 @@ permissions:
       # Ubuntu workload itself (ports.ubuntu.com serves arm64, the other two
       # amd64).
       - dl-cdn.alpinelinux.org
+      - cdn.alpinelinux.org
       - deb.debian.org
       - security.debian.org
       - ports.ubuntu.com
