@@ -19,7 +19,7 @@ end = [
 margin_ends = 0
 padding = 14
 radius = 0
-start = [ "launcher", "wallpaper", "workspaces", "group:launchers", "media" ]
+start = [ "launcher", "wallpaper", "workspaces", "taskbar", "group:launchers", "media" ]
 widget_spacing = 16
 
     [bar.default.dead_zone.actions]
@@ -96,6 +96,7 @@ enabled = [ "avivbintangaringga/nextboot-selector" ]
 
 [shell]
 polkit_agent = true
+settings_expand_all_groups = true
 telemetry_enabled = true
 
     [shell.animation]
@@ -192,6 +193,9 @@ type = "custom_button"
 
     [widget.heroic.actions]
     left = "exec flatpak run com.heroicgameslauncher.hgl"
+
+[widget.launcher]
+enabled = false
 
 [widget.media]
 max_length = 800
