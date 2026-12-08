@@ -136,15 +136,26 @@
     - description: "--> Symlinking Homebrew Zsh to /usr/bin for Docker compatibility\n"
       command: |
         BREW_ZSH="/home/linuxbrew/.linuxbrew/bin/zsh"
+        TARGET="/usr/bin/zsh"
         # Only run if we are on Linux AND the brew binary exists
         if [ "$(uname -s)" = "Linux" ] && [ -f "$BREW_ZSH" ]; then
+          if [ -e "$TARGET" ]; then
+            echo "zsh already present at $TARGET"
+          # Image-based distros (Bazzite, Silverblue) mount /usr read-only.
+          # Not even root can symlink into it, so don't bother trying.
+          elif findmnt -no OPTIONS --target /usr 2>/dev/null | grep -qE '(^|,)ro(,|$)'; then
+            echo "Skipping $TARGET symlink: /usr is mounted read-only"
+            if [ -e /run/ostree-booted ]; then
+              echo "  for a system zsh, layer it in: rpm-ostree install zsh"
+            fi
           # Check if we have permission to write to /usr/bin (or use sudo)
-          if [ -w /usr/bin ]; then
-            ln -sf "$BREW_ZSH" /usr/bin/zsh
+          elif [ -w /usr/bin ]; then
+            ln -sf "$BREW_ZSH" "$TARGET"
           elif command -v sudo >/dev/null; then
-            sudo ln -sf "$BREW_ZSH" /usr/bin/zsh
+            sudo ln -sf "$BREW_ZSH" "$TARGET" \
+              || echo "Skipping $TARGET symlink: sudo ln failed"
           else
-            echo "Skipping zsh symlink: No root permissions"
+            echo "Skipping $TARGET symlink: No root permissions"
           fi
         fi
 
