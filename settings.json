@@ -231,15 +231,21 @@
     "autoAllowBashIfSandboxed": true,
     "network": {
       "allowedDomains": [
+        "admin.googleapis.com",
         "api.cloudflare.com",
         "api.github.com",
+        "artifactregistry.googleapis.com",
         "bitbucket.org",
+        "cloudresourcemanager.googleapis.com",
+        "container.googleapis.com",
         "files.pythonhosted.org",
         "github.com",
+        "logging.googleapis.com",
         "oauth2.googleapis.com",
         "pypi.org",
         "raw.githubusercontent.com",
         "registry.npmjs.org",
+        "securitycenter.googleapis.com",
         "semgrep.dev",
         "storage.googleapis.com",
         "www.googleapis.com"
