@@ -1,0 +1,5 @@
+# Triaged gitleaks findings. Fingerprints are commit:file:rule-id:line, generated
+# by `gitleaks git` 8.30.1 — regenerate rather than hand-edit if they stop matching.
+afdae940270a6d9f6c83eafeb3099ab206f2c221:zshrc:generic-api-key:196
+e2f28a9d42af83bcdfa6df1e13bcbe137d0b405e:zshrc:generic-api-key:206
+f71206966083d2198a2e2f88d7f2eec7279014cf:zshrc:github-pat:216
