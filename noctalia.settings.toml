@@ -19,7 +19,7 @@ end = [
 margin_ends = 0
 padding = 14
 radius = 0
-start = [ "launcher", "wallpaper", "workspaces", "taskbar", "group:launchers", "media" ]
+start = [ "launcher", "wallpaper", "workspaces", "group:launchers", "taskbar", "media" ]
 widget_spacing = 16
 
     [bar.default.dead_zone.actions]
@@ -207,6 +207,9 @@ type = "custom_button"
 
     [widget.steam.actions]
     left = "exec steam"
+
+[widget.taskbar]
+item_spacing = 13
 
 [widget.term]
 glyph = "terminal-2"
