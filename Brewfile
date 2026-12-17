@@ -62,11 +62,11 @@ if OS.mac?
 
   cask "1password"
   cask "audacity"
-  cask "balenaetcher"
   cask "brave-browser"
+  cask "etcher"
   cask "firefox"
   cask "ghostty"
-  cask "gimp"
+  #cask "gimp"
   cask "google-chrome"
   cask "mp3tag"
   cask "netspot"
@@ -74,6 +74,7 @@ if OS.mac?
   cask "prusaslicer"
   cask "raspberry-pi-imager"
   cask "rectangle"
+  cask "sbx"
   cask "tailscale-app"
   cask "visual-studio-code"
   cask "vlc"
@@ -93,11 +94,13 @@ if OS.mac?
     # TODO: pipx install gam7
 
     cask "adobe-acrobat-reader"
-    cask "dropbox"
+    cask "azure-cli"
+    #cask "dropbox"
     cask "gcloud-cli"
     cask "google-drive"
     cask "windows-app"
     cask "wireshark-app"
+    cask "zap"
     cask "zoom"
 
   else
@@ -146,7 +149,7 @@ elsif OS.linux?
 
     flatpak "com.brave.Browser"
     flatpak "com.prusa3d.PrusaSlicer"
-    flatpak "org.gimp.GIMP"
+    #flatpak "org.gimp.GIMP"
     flatpak "org.videolan.VLC"
 
     # Manually Installed:
