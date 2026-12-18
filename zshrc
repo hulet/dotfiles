@@ -126,13 +126,6 @@ alias passgen2='head /dev/urandom | uuencode -m - | paste -s -d ";" - | sed -e "
 alias passgen3='head /dev/urandom | uuencode -m - | sed -ne 2p | sed -e "s/[0oOiIlL1\+\\\/]//g" | grep -o ".\{32\}" | head -1'
 alias passgen4='head /dev/urandom | uuencode -m - | sed -ne 2p | sed -e "s/[0oOiIlL1\+\\\/]//g"'
 
-# Rails
-alias rdm0='rake db:migrate VERSION=0'
-alias rdm='rake db:migrate'
-alias rdmp='rake db:migrate RAILS_ENV=production'
-alias ss='./script/server'
-alias ttr='touch tmp/restart.txt'  # for Passenger
-
 # WordPress
 #alias wpdb="mysql -u $(cat wp-config.php|grep -w DB_USER|cut -d\' -f 4) -p$(cat wp-config.php|grep -w DB_PASSWORD|cut -d\' -f 4) -h $(cat wp-config.php|grep -w DB_HOST|cut -d\' -f 4) -D $(cat wp-config.php|grep -w DB_NAME|cut -d\' -f 4)"
 
