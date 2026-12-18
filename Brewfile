@@ -68,6 +68,7 @@ if OS.mac?
   cask "ghostty"
   #cask "gimp"
   cask "google-chrome"
+  cask "linearmouse"
   cask "mp3tag"
   cask "netspot"
   cask "orion"
